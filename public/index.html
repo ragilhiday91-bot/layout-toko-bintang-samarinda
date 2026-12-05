@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layout Toko Bintang Samarinda</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --stage-bg: #fafbfd;
+      --text: #111827;
+      --muted: #64748b;
+      --border: #dce1e8;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --secondary: #eef2f7;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+
+      --c-kasir: #2563eb;
+      --c-sparepart: #16a34a;
+      --c-teknisi: #ea580c;
+      --c-rak: #9333ea;
+      --c-tunggu: #0891b2;
+      --c-pintu: #ca8a04;
+    }
+
+    html.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --stage-bg: #131c2e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --secondary: #283548;
+      --danger: #f87171;
+      --success: #4ade80;
+      --warning: #fbbf24;
+
+      --c-kasir: #60a5fa;
+      --c-sparepart: #4ade80;
+      --c-teknisi: #fb923c;
+      --c-rak: #c084fc;
+      --c-tunggu: #22d3ee;
+      --c-pintu: #facc15;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, select, button {
+      font: inherit;
+      user-select: auto;
+      -webkit-user-select: auto;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--text);
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+    .sync-dot.ok { background: var(--success); }
+    .sync-dot.saving { background: var(--warning); }
+    .sync-dot.offline { background: var(--danger); }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .btn:hover { background: var(--secondary); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-primary:hover { background: var(--primary); opacity: 0.9; }
+    .btn-danger {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: transparent;
+    }
+    .btn-danger:hover { opacity: 0.8; background: transparent; }
+
+    .select-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .select-box select {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-weight: 500;
+      outline: none;
+      font-size: 12px;
+    }
+
+    .palette {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 14px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot-kasir { background: var(--c-kasir); }
+    .dot-sparepart { background: var(--c-sparepart); }
+    .dot-teknisi { background: var(--c-teknisi); }
+    .dot-rak { background: var(--c-rak); }
+    .dot-tunggu { background: var(--c-tunggu); }
+    .dot-pintu { background: var(--c-pintu); }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stage-viewport {
+      width: 100%;
+      overflow: auto;
+      padding-bottom: 8px;
+    }
+
+    .stage-wrap { display: inline-block; }
+
+    .stage-label {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 30px;
+    }
+
+    .stage-grid-row { display: flex; }
+
+    .ruler-x {
+      position: relative;
+      height: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ruler-y {
+      position: relative;
+      width: 30px;
+      border-right: 1px solid var(--border);
+    }
+
+    .ruler-tick {
+      position: absolute;
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .floor-stage {
+      position: relative;
+      background-color: var(--stage-bg);
+      border: 2px solid var(--text);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      touch-action: none;
+      overflow: hidden;
+    }
+
+    .layout-item {
+      position: absolute;
+      border-width: 2px;
+      border-style: solid;
+      border-radius: 6px;
+      cursor: grab;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      text-align: center;
+      touch-action: none;
+      transition: box-shadow 0.12s ease;
+    }
+
+    .layout-item:active { cursor: grabbing; }
+    .layout-item.selected {
+      box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
+      z-index: 50 !important;
+    }
+    .layout-item.locked {
+      cursor: not-allowed;
+      border-style: dashed;
+    }
+
+    .item-title {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .item-dim {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--muted);
+      margin-top: 2px;
+      pointer-events: none;
+    }
+
+    .cat-kasir { background: color-mix(in srgb, var(--c-kasir) 18%, var(--surface)); border-color: var(--c-kasir); }
+    .cat-sparepart { background: color-mix(in srgb, var(--c-sparepart) 18%, var(--surface)); border-color: var(--c-sparepart); }
+    .cat-teknisi { background: color-mix(in srgb, var(--c-teknisi) 18%, var(--surface)); border-color: var(--c-teknisi); }
+    .cat-rak { background: color-mix(in srgb, var(--c-rak) 18%, var(--surface)); border-color: var(--c-rak); }
+    .cat-tunggu { background: color-mix(in srgb, var(--c-tunggu) 18%, var(--surface)); border-color: var(--c-tunggu); }
+    .cat-pintu { background: color-mix(in srgb, var(--c-pintu) 22%, var(--surface)); border-color: var(--c-pintu); }
+
+    .resize-handle {
+      position: absolute;
+      background: var(--primary);
+      border: 2px solid var(--surface);
+      border-radius: 999px;
+      z-index: 60;
+      touch-action: none;
+    }
+    .handle-se { width: 14px; height: 14px; right: -7px; bottom: -7px; cursor: nwse-resize; }
+    .handle-e { width: 10px; height: 22px; right: -5px; top: 50%; transform: translateY(-50%); cursor: ew-resize; border-radius: 4px; }
+    .handle-s { width: 22px; height: 10px; bottom: -5px; left: 50%; transform: translateX(-50%); cursor: ns-resize; border-radius: 4px; }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 12px; color: var(--muted); }
+    .field input, .field select {
+      width: 100%;
+      font-size: 12px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--primary); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .empty-box {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding: 14px 10px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .summary-row:last-child { border-bottom: none; }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--primary);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="card header">
+      <div>
+        <div class="title-row">
+          <h1>Layout Toko Bintang Samarinda</h1>
+          <span id="roomBadge" class="badge">8.0 × 10.0 m (80.0 m²)</span>
+          <span id="syncBadge" class="sync-badge" title="Status sinkronisasi antar komputer">
+            <span id="syncDot" class="sync-dot"></span>
+            <span id="syncText">Menghubungkan ke cloud...</span>
+          </span>
+        </div>
+        <p class="subtitle">
+          Geser area untuk memindahkan • Tarik titik sudut/sisi untuk ubah ukuran • Perubahan otomatis tersinkron ke komputer lain
+        </p>
+      </div>
+
+      <div class="actions-row">
+        <label class="select-box">
+          <span style="color:var(--muted)">Grid:</span>
+          <select id="snapSelect">
+            <option value="0.1">0.1 m</option>
+            <option value="0.25" selected>0.25 m</option>
+            <option value="0.5">0.5 m</option>
+            <option value="0">Bebas</option>
+          </select>
+        </label>
+
+        <button id="btnSyncNow" class="btn" title="Ambil data terbaru dari server">↻ Sinkronkan</button>
+        <button id="btnTheme" class="btn" title="Ganti tema terang/gelap">◐ Tema</button>
+        <button id="btnExportPng" class="btn btn-primary">Export PNG</button>
+        <button id="btnReset" class="btn">Reset Default</button>
+      </div>
+    </header>
+
+    <!-- Add Palette -->
+    <section class="card palette">
+      <span style="font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;">Tambah Area:</span>
+      <button data-add="rak" class="btn add-btn"><span class="dot dot-rak"></span>+ Rak Reguler</button>
+      <button data-add="kasir" class="btn add-btn"><span class="dot dot-kasir"></span>+ Area Kasir</button>
+      <button data-add="sparepart" class="btn add-btn"><span class="dot dot-sparepart"></span>+ Area Sparepart</button>
+      <button data-add="teknisi" class="btn add-btn"><span class="dot dot-teknisi"></span>+ Area Teknisi</button>
+      <button data-add="tunggu" class="btn add-btn"><span class="dot dot-tunggu"></span>+ Area Tunggu</button>
+      <button data-add="pintu" class="btn add-btn"><span class="dot dot-pintu"></span>+ Pintu</button>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Floor Plan -->
+      <div class="card" style="min-width:0;">
+        <div class="legend-bar">
+          <div class="legend-items">
+            <span class="legend-item"><span class="dot dot-kasir"></span>Kasir</span>
+            <span class="legend-item"><span class="dot dot-sparepart"></span>Sparepart</span>
+            <span class="legend-item"><span class="dot dot-teknisi"></span>Teknisi</span>
+            <span class="legend-item"><span class="dot dot-rak"></span>Rak Reguler</span>
+            <span class="legend-item"><span class="dot dot-tunggu"></span>Tunggu/Lainnya</span>
+            <span class="legend-item"><span class="dot dot-pintu"></span>Pintu</span>
+          </div>
+          <div class="actions-row" style="gap:6px;">
+            <button id="zoomOut" class="btn" style="padding:4px 9px;">−</button>
+            <span id="zoomLabel" style="font-size:12px;font-family:monospace;min-width:42px;text-align:center;">100%</span>
+            <button id="zoomIn" class="btn" style="padding:4px 9px;">+</button>
+          </div>
+        </div>
+
+        <div id="stageViewport" class="stage-viewport">
+          <div class="stage-wrap">
+            <div class="stage-label" style="margin-bottom:4px;">▲ Bagian Belakang Toko</div>
+            <div class="stage-grid-row">
+              <div>
+                <div style="height:22px;width:30px;"></div>
+                <div id="rulerY" class="ruler-y"></div>
+              </div>
+              <div>
+                <div id="rulerX" class="ruler-x"></div>
+                <div id="floorStage" class="floor-stage">
+                  <svg id="gridSvg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></svg>
+                  <div id="itemsLayer" style="position:absolute;inset:0;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="stage-label" style="margin-top:6px;">▼ Bagian Depan Toko / Jalan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <!-- Inspector -->
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2>Edit Area / Rak</h2>
+            <span id="selectedBadge" style="font-size:12px;color:var(--muted);">Belum dipilih</span>
+          </div>
+
+          <div id="noSelectionMsg" class="empty-box">
+            Klik salah satu kotak pada denah untuk mengubah nama, ukuran (m), posisi, atau memutarnya.
+          </div>
+
+          <div id="inspectorForm" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="field">
+              <label for="inpLabel">Nama Label</label>
+              <input id="inpLabel" type="text" />
+            </div>
+
+            <div class="field">
+              <label for="inpCategory">Kategori</label>
+              <select id="inpCategory">
+                <option value="kasir">Area Kasir</option>
+                <option value="sparepart">Area Sparepart</option>
+                <option value="teknisi">Area Teknisi</option>
+                <option value="rak">Rak Reguler</option>
+                <option value="tunggu">Area Tunggu / Lainnya</option>
+                <option value="pintu">Pintu / Akses</option>
+              </select>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="inpW">Lebar (m)</label>
+                <input id="inpW" type="number" step="0.1" min="0.3" />
+              </div>
+              <div class="field">
+                <label for="inpH">Panjang (m)</label>
+                <input id="inpH" type="number" step="0.1" min="0.3" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="inpX">Posisi X (m)</label>
+                <input id="inpX" type="number" step="0.1" min="0" />
+              </div>
+              <div class="field">
+                <label for="inpY">Posisi Y (m)</label>
+                <input id="inpY" type="number" step="0.1" min="0" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <button id="btnRotate" class="btn">↻ Putar 90°</button>
+              <button id="btnDuplicate" class="btn">❐ Duplikat</button>
+              <button id="btnLock" class="btn">🔓 Kunci</button>
+              <button id="btnDelete" class="btn btn-danger">✕ Hapus</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Dimensions -->
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <h2>Ukuran Ruangan Toko</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label for="roomW">Lebar Toko (m)</label>
+              <input id="roomW" type="number" step="0.5" min="3" max="30" value="8" />
+            </div>
+            <div class="field">
+              <label for="roomH">Panjang Toko (m)</label>
+              <input id="roomH" type="number" step="0.5" min="3" max="40" value="10" />
+            </div>
+          </div>
+          <div class="actions-row" style="gap:6px;">
+            <button data-preset="4,12" class="btn preset-btn" style="padding:4px 8px;">4×12m</button>
+            <button data-preset="6,10" class="btn preset-btn" style="padding:4px 8px;">6×10m</button>
+            <button data-preset="8,10" class="btn preset-btn" style="padding:4px 8px;">8×10m</button>
+            <button data-preset="10,12" class="btn preset-btn" style="padding:4px 8px;">10×12m</button>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="card" style="display:flex;flex-direction:column;gap:6px;">
+          <h2>Ringkasan Area</h2>
+          <div id="summaryList"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const API_URL = '/api/layout';
+    const STORAGE_KEY = 'toko_bintang_samarinda_layout_v1';
+    const THEME_KEY = 'toko_bintang_theme';
+    const CLIENT_ID = 'client-' + Math.random().toString(36).slice(2, 10);
+
+    const CATEGORY_META = {
+      kasir: { name: 'Area Kasir', defaultW: 2.0, defaultH: 0.9, prefix: 'Meja Kasir' },
+      sparepart: { name: 'Area Sparepart', defaultW: 1.8, defaultH: 0.7, prefix: 'Rak Sparepart' },
+      teknisi: { name: 'Area Teknisi', defaultW: 1.8, defaultH: 0.9, prefix: 'Meja Teknisi' },
+      rak: { name: 'Rak Reguler', defaultW: 0.8, defaultH: 2.0, prefix: 'Rak Reguler' },
+      tunggu: { name: 'Area Tunggu', defaultW: 2.0, defaultH: 1.0, prefix: 'Area Tunggu' },
+      pintu: { name: 'Pintu', defaultW: 1.8, defaultH: 0.3, prefix: 'Pintu Masuk' }
+    };
+
+    function getDefaultState() {
+      return {
+        roomW: 8.0,
+        roomH: 10.0,
+        snap: 0.25,
+        items: [
+          { id: 'pintu-1', label: 'Pintu Masuk', category: 'pintu', x: 3.0, y: 9.7, w: 2.0, h: 0.3, locked: false },
+          { id: 'kasir-1', label: 'Area Kasir', category: 'kasir', x: 0.25, y: 7.25, w: 2.25, h: 1.25, locked: false },
+          { id: 'rak-1', label: 'Rak Reguler 1', category: 'rak', x: 3.25, y: 5.5, w: 0.75, h: 2.75, locked: false },
+          { id: 'rak-2', label: 'Rak Reguler 2', category: 'rak', x: 5.0, y: 5.5, w: 0.75, h: 2.75, locked: false },
+          { id: 'rak-3', label: 'Rak Reguler Dinding', category: 'rak', x: 7.25, y: 4.5, w: 0.5, h: 4.25, locked: false },
+          { id: 'sp-1', label: 'Etalase Sparepart', category: 'sparepart', x: 0.25, y: 4.25, w: 2.25, h: 0.75, locked: false },
+          { id: 'sp-2', label: 'Rak Sparepart 1', category: 'sparepart', x: 0.25, y: 0.5, w: 0.75, h: 3.0, locked: false },
+          { id: 'sp-3', label: 'Rak Sparepart 2', category: 'sparepart', x: 1.75, y: 0.5, w: 0.75, h: 3.0, locked: false },
+          { id: 'tek-1', label: 'Meja Teknisi 1', category: 'teknisi', x: 3.75, y: 0.5, w: 1.75, h: 1.0, locked: false },
+          { id: 'tek-2', label: 'Meja Teknisi 2', category: 'teknisi', x: 5.75, y: 0.5, w: 1.75, h: 1.0, locked: false },
+          { id: 'tek-3', label: 'Rak Alat Teknisi', category: 'teknisi', x: 7.25, y: 1.75, w: 0.5, h: 2.25, locked: false },
+          { id: 'tunggu-1', label: 'Area Tunggu Servis', category: 'tunggu', x: 3.75, y: 2.5, w: 2.25, h: 1.25, locked: false }
+        ]
+      };
+    }
+
+    let state = loadLocalBackup();
+    let selectedId = null;
+    let zoom = 1.0;
+    let localVersion = 0;
+    let isInteracting = false;
+    let isSaving = false;
+    let cloudAvailable = window.location.protocol !== 'file:';
+    let saveTimer = null;
+
+    // Theme setup
+    if (localStorage.getItem(THEME_KEY) === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+
+    function loadLocalBackup() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items) && parsed.roomW && parsed.roomH) return parsed;
+        }
+      } catch (e) {}
+      return getDefaultState();
+    }
+
+    function saveLocalBackup() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function formatTime(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function setSyncStatus(mode, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncText');
+      dot.className = 'sync-dot ' + mode;
+      label.textContent = text;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    async function fetchFromCloud(isPoll = false) {
+      if (!cloudAvailable) {
+        setSyncStatus('offline', 'Mode Offline (Lokal)');
+        return;
+      }
+      if (isPoll && (isInteracting || isSaving)) return;
+
+      try {
+        const res = await fetch(API_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        if (!data.layout) {
+          // First time on cloud: seed default layout
+          if (!isPoll) {
+            await pushToCloud();
+          }
+          return;
+        }
+
+        if (data.version && data.version > localVersion) {
+          const wasLoaded = localVersion > 0;
+          state = data.layout;
+          localVersion = data.version;
+          saveLocalBackup();
+          if (selectedId && !state.items.some((i) => i.id === selectedId)) {
+            selectedId = null;
+          }
+          renderAll(false);
+          if (wasLoaded && data.lastClientId !== CLIENT_ID) {
+            showToast('Layout diperbarui otomatis dari komputer lain');
+          }
+        }
+        setSyncStatus('ok', 'Cloud Aktif • ' + formatTime(data.updatedAt || new Date().toISOString()));
+      } catch (err) {
+        if (!isPoll) {
+          cloudAvailable = false;
+          setSyncStatus('offline', 'Mode Offline (Lokal)');
+        }
+      }
+    }
+
+    function scheduleCloudSave() {
+      saveLocalBackup();
+      if (!cloudAvailable) {
+        setSyncStatus('offline', 'Tersimpan Lokal');
+        return;
+      }
+      setSyncStatus('saving', 'Menyimpan ke cloud...');
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => pushToCloud(), 400);
+    }
+
+    async function pushToCloud() {
+      if (!cloudAvailable) return;
+      isSaving = true;
+      setSyncStatus('saving', 'Menyimpan ke cloud...');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ layout: state, clientId: CLIENT_ID })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data.version) localVersion = data.version;
+        setSyncStatus('ok', 'Tersimpan di Cloud • ' + formatTime(data.updatedAt));
+      } catch (err) {
+        setSyncStatus('offline', 'Gagal sinkron (tersimpan lokal)');
+      } finally {
+        isSaving = false;
+      }
+    }
+
+    function getPxPerMeter() {
+      const viewport = document.getElementById('stageViewport');
+      const availW = Math.max(280, viewport.clientWidth - 46);
+      const fitScale = Math.min(82, Math.max(36, availW / state.roomW));
+      return fitScale * zoom;
+    }
+
+    function round2(v) { return Math.round(v * 100) / 100; }
+
+    function snapVal(v) {
+      const s = Number(state.snap);
+      if (!s || s <= 0) return round2(v);
+      return round2(Math.round(v / s) * s);
+    }
+
+    function clampItem(item) {
+      item.w = Math.max(0.3, Math.min(state.roomW, round2(item.w)));
+      item.h = Math.max(0.3, Math.min(state.roomH, round2(item.h)));
+      item.x = Math.max(0, Math.min(round2(state.roomW - item.w), round2(item.x)));
+      item.y = Math.max(0, Math.min(round2(state.roomH - item.h), round2(item.y)));
+    }
+
+    // DOM refs
+    const floorStage = document.getElementById('floorStage');
+    const gridSvg = document.getElementById('gridSvg');
+    const itemsLayer = document.getElementById('itemsLayer');
+    const rulerX = document.getElementById('rulerX');
+    const rulerY = document.getElementById('rulerY');
+    const roomBadge = document.getElementById('roomBadge');
+    const roomWInp = document.getElementById('roomW');
+    const roomHInp = document.getElementById('roomH');
+    const snapSelect = document.getElementById('snapSelect');
+    const zoomLabel = document.getElementById('zoomLabel');
+
+    const noSelectionMsg = document.getElementById('noSelectionMsg');
+    const inspectorForm = document.getElementById('inspectorForm');
+    const selectedBadge = document.getElementById('selectedBadge');
+    const inpLabel = document.getElementById('inpLabel');
+    const inpCategory = document.getElementById('inpCategory');
+    const inpW = document.getElementById('inpW');
+    const inpH = document.getElementById('inpH');
+    const inpX = document.getElementById('inpX');
+    const inpY = document.getElementById('inpY');
+    const btnLock = document.getElementById('btnLock');
+    const summaryList = document.getElementById('summaryList');
+
+    function renderAll(triggerSave = false) {
+      const ppm = getPxPerMeter();
+      const stageW = Math.round(state.roomW * ppm);
+      const stageH = Math.round(state.roomH * ppm);
+
+      floorStage.style.width = stageW + 'px';
+      floorStage.style.height = stageH + 'px';
+      rulerX.style.width = stageW + 'px';
+      rulerY.style.height = stageH + 'px';
+
+      roomWInp.value = state.roomW;
+      roomHInp.value = state.roomH;
+      snapSelect.value = String(state.snap);
+      zoomLabel.textContent = Math.round(zoom * 100) + '%';
+      const area = round2(state.roomW * state.roomH);
+      roomBadge.textContent = `${state.roomW.toFixed(1)} × ${state.roomH.toFixed(1)} m (${area.toFixed(1)} m²)`;
+
+      renderGridAndRulers(ppm, stageW, stageH);
+      renderItems(ppm);
+      renderInspector();
+      renderSummary();
+      if (triggerSave) scheduleCloudSave();
+    }
+
+    function renderGridAndRulers(ppm, stageW, stageH) {
+      const cs = getComputedStyle(document.documentElement);
+      const borderCol = cs.getPropertyValue('--border').trim() || '#cbd5e1';
+      let svgParts = [];
+
+      for (let x = 0.5; x < state.roomW; x += 0.5) {
+        const px = x * ppm;
+        const isMajor = Math.abs(x - Math.round(x)) < 0.01;
+        svgParts.push(`<line x1="${px}" y1="0" x2="${px}" y2="${stageH}" stroke="${borderCol}" stroke-opacity="${isMajor ? '0.8' : '0.4'}" stroke-width="${isMajor ? '1' : '0.8'}" ${isMajor ? '' : 'stroke-dasharray="3 3"'} />`);
+      }
+      for (let y = 0.5; y < state.roomH; y += 0.5) {
+        const py = y * ppm;
+        const isMajor = Math.abs(y - Math.round(y)) < 0.01;
+        svgParts.push(`<line x1="0" y1="${py}" x2="${stageW}" y2="${py}" stroke="${borderCol}" stroke-opacity="${isMajor ? '0.8' : '0.4'}" stroke-width="${isMajor ? '1' : '0.8'}" ${isMajor ? '' : 'stroke-dasharray="3 3"'} />`);
+      }
+      gridSvg.innerHTML = svgParts.join('');
+
+      let rx = '';
+      for (let x = 0; x <= state.roomW; x += 1) {
+        const left = x * ppm;
+        const tr = x === 0 ? '0%' : (x >= state.roomW ? '-100%' : '-50%');
+        rx += `<span class="ruler-tick" style="left:${left}px;bottom:4px;transform:translateX(${tr});">${x}m</span>`;
+      }
+      rulerX.innerHTML = rx;
+
+      let ry = '';
+      for (let y = 0; y <= state.roomH; y += 1) {
+        const top = y * ppm;
+        const tr = y === 0 ? '0%' : (y >= state.roomH ? '-100%' : '-50%');
+        ry += `<span class="ruler-tick" style="top:${top}px;right:5px;transform:translateY(${tr});">${y}</span>`;
+      }
+      rulerY.innerHTML = ry;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function renderItems(ppm) {
+      itemsLayer.innerHTML = '';
+      state.items.forEach((item, idx) => {
+        clampItem(item);
+        const el = document.createElement('div');
+        const isSelected = item.id === selectedId;
+        el.className = `layout-item cat-${item.category} ${isSelected ? 'selected' : ''} ${item.locked ? 'locked' : ''}`;
+        el.style.left = (item.x * ppm) + 'px';
+        el.style.top = (item.y * ppm) + 'px';
+        el.style.width = (item.w * ppm) + 'px';
+        el.style.height = (item.h * ppm) + 'px';
+        el.style.zIndex = isSelected ? 50 : (10 + idx);
+
+        const compact = (item.w * ppm < 68) || (item.h * ppm < 40);
+        el.innerHTML = `
+          <div class="item-title">${item.locked ? '🔒 ' : ''}${escapeHtml(item.label)}</div>
+          ${compact ? '' : `<div class="item-dim">${item.w.toFixed(2).replace(/\.00$/, '')}×${item.h.toFixed(2).replace(/\.00$/, '')}m</div>`}
+        `;
+
+        el.addEventListener('pointerdown', (e) => {
+          if (e.target.classList.contains('resize-handle')) return;
+          e.stopPropagation();
+          selectedId = item.id;
+          renderAll(false);
+          if (item.locked) return;
+          startInteraction(e, item, 'move', ppm);
+        });
+
+        if (isSelected && !item.locked) {
+          ['e', 's', 'se'].forEach((dir) => {
+            const h = document.createElement('div');
+            h.className = `resize-handle handle-${dir}`;
+            h.title = 'Tarik untuk ubah ukuran';
+            h.addEventListener('pointerdown', (e) => {
+              e.stopPropagation();
+              startInteraction(e, item, 'resize-' + dir, ppm);
+            });
+            el.appendChild(h);
+          });
+        }
+
+        itemsLayer.appendChild(el);
+      });
+    }
+
+    function startInteraction(e, item, mode, ppm) {
+      e.preventDefault();
+      isInteracting = true;
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const origX = item.x;
+      const origY = item.y;
+      const origW = item.w;
+      const origH = item.h;
+      let changed = false;
+
+      const onMove = (ev) => {
+        const dxM = (ev.clientX - startX) / ppm;
+        const dyM = (ev.clientY - startY) / ppm;
+        if (Math.abs(dxM) > 0.01 || Math.abs(dyM) > 0.01) changed = true;
+
+        if (mode === 'move') {
+          item.x = snapVal(origX + dxM);
+          item.y = snapVal(origY + dyM);
+          clampItem(item);
+        } else {
+          if (mode === 'resize-e' || mode === 'resize-se') {
+            let newW = snapVal(origW + dxM);
+            item.w = Math.max(0.3, Math.min(round2(state.roomW - item.x), newW));
+          }
+          if (mode === 'resize-s' || mode === 'resize-se') {
+            let newH = snapVal(origH + dyM);
+            item.h = Math.max(0.3, Math.min(round2(state.roomH - item.y), newH));
+          }
+        }
+        renderItems(ppm);
+        renderInspector();
+        renderSummary();
+      };
+
+      const onUp = () => {
+        isInteracting = false;
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        if (changed) scheduleCloudSave();
+      };
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }
+
+    function getSelected() {
+      return state.items.find((i) => i.id === selectedId) || null;
+    }
+
+    function renderInspector() {
+      const item = getSelected();
+      if (!item) {
+        noSelectionMsg.classList.remove('hidden');
+        inspectorForm.classList.add('hidden');
+        selectedBadge.textContent = 'Belum dipilih';
+        return;
+      }
+      noSelectionMsg.classList.add('hidden');
+      inspectorForm.classList.remove('hidden');
+      selectedBadge.textContent = CATEGORY_META[item.category]?.name || item.category;
+
+      if (document.activeElement !== inpLabel) inpLabel.value = item.label;
+      inpCategory.value = item.category;
+      if (document.activeElement !== inpW) inpW.value = item.w;
+      if (document.activeElement !== inpH) inpH.value = item.h;
+      if (document.activeElement !== inpX) inpX.value = item.x;
+      if (document.activeElement !== inpY) inpY.value = item.y;
+      btnLock.textContent = item.locked ? '🔒 Buka Kunci' : '🔓 Kunci';
+    }
+
+    function renderSummary() {
+      const totalRoom = state.roomW * state.roomH;
+      const stats = {};
+      Object.keys(CATEGORY_META).forEach((k) => { stats[k] = { count: 0, area: 0 }; });
+      let usedArea = 0;
+
+      state.items.forEach((it) => {
+        const a = it.w * it.h;
+        if (!stats[it.category]) stats[it.category] = { count: 0, area: 0 };
+        stats[it.category].count += 1;
+        stats[it.category].area += a;
+        if (it.category !== 'pintu') usedArea += a;
+      });
+      const freeArea = Math.max(0, totalRoom - usedArea);
+
+      let html = '';
+      Object.keys(CATEGORY_META).forEach((k) => {
+        const s = stats[k];
+        html += `
+          <div class="summary-row">
+            <span class="legend-item"><span class="dot dot-${k}"></span>${CATEGORY_META[k].name}</span>
+            <span style="font-family:monospace;color:var(--muted);">${s.count} unit · ${s.area.toFixed(1)} m²</span>
+          </div>
+        `;
+      });
+      html += `
+        <div class="summary-row" style="font-weight:600;padding-top:8px;">
+          <span>Sisa Lorong / Sirkulasi</span>
+          <span style="font-family:monospace;">${freeArea.toFixed(1)} m² (${Math.round((freeArea / totalRoom) * 100)}%)</span>
+        </div>
+      `;
+      summaryList.innerHTML = html;
+    }
+
+    floorStage.addEventListener('pointerdown', (e) => {
+      if (e.target === floorStage || e.target === itemsLayer || e.target === gridSvg) {
+        selectedId = null;
+        renderAll(false);
+      }
+    });
+
+    document.querySelectorAll('.add-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.add;
+        const meta = CATEGORY_META[cat];
+        const count = state.items.filter((i) => i.category === cat).length + 1;
+        const newItem = {
+          id: `${cat}-${Date.now()}`,
+          label: `${meta.prefix} ${count}`,
+          category: cat,
+          x: snapVal(Math.max(0, (state.roomW - meta.defaultW) / 2)),
+          y: snapVal(Math.max(0, (state.roomH - meta.defaultH) / 2)),
+          w: Math.min(meta.defaultW, state.roomW),
+          h: Math.min(meta.defaultH, state.roomH),
+          locked: false
+        };
+        clampItem(newItem);
+        state.items.push(newItem);
+        selectedId = newItem.id;
+        renderAll(true);
+      });
+    });
+
+    inpLabel.addEventListener('input', () => {
+      const it = getSelected();
+      if (!it) return;
+      it.label = inpLabel.value;
+      renderItems(getPxPerMeter());
+      scheduleCloudSave();
+    });
+
+    inpCategory.addEventListener('change', () => {
+      const it = getSelected();
+      if (!it) return;
+      it.category = inpCategory.value;
+      renderAll(true);
+    });
+
+    [[inpW, 'w'], [inpH, 'h'], [inpX, 'x'], [inpY, 'y']].forEach(([el, prop]) => {
+      el.addEventListener('input', () => {
+        const it = getSelected();
+        if (!it) return;
+        const val = parseFloat(el.value);
+        if (isNaN(val)) return;
+        it[prop] = val;
+        clampItem(it);
+        renderItems(getPxPerMeter());
+        renderSummary();
+        scheduleCloudSave();
+      });
+    });
+
+    document.getElementById('btnRotate').addEventListener('click', () => {
+      const it = getSelected();
+      if (!it || it.locked) return;
+      const tmp = it.w;
+      it.w = it.h;
+      it.h = tmp;
+      clampItem(it);
+      renderAll(true);
+    });
+
+    document.getElementById('btnDuplicate').addEventListener('click', () => {
+      const it = getSelected();
+      if (!it) return;
+      const copy = {
+        ...it,
+        id: `${it.category}-${Date.now()}`,
+        label: it.label + ' (Copy)',
+        x: snapVal(Math.min(state.roomW - it.w, it.x + 0.5)),
+        y: snapVal(Math.min(state.roomH - it.h, it.y + 0.5)),
+        locked: false
+      };
+      clampItem(copy);
+      state.items.push(copy);
+      selectedId = copy.id;
+      renderAll(true);
+    });
+
+    btnLock.addEventListener('click', () => {
+      const it = getSelected();
+      if (!it) return;
+      it.locked = !it.locked;
+      renderAll(true);
+    });
+
+    document.getElementById('btnDelete').addEventListener('click', () => {
+      if (!selectedId) return;
+      state.items = state.items.filter((i) => i.id !== selectedId);
+      selectedId = null;
+      renderAll(true);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      const it = getSelected();
+      if (!it) return;
+
+      if (e.key === 'Delete' || e.key === 'Backspace') {
+        e.preventDefault();
+        state.items = state.items.filter((i) => i.id !== selectedId);
+        selectedId = null;
+        renderAll(true);
+      } else if (!it.locked && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+        e.preventDefault();
+        const step = Number(state.snap) || 0.1;
+        if (e.key === 'ArrowLeft') it.x -= step;
+        if (e.key === 'ArrowRight') it.x += step;
+        if (e.key === 'ArrowUp') it.y -= step;
+        if (e.key === 'ArrowDown') it.y += step;
+        clampItem(it);
+        renderAll(true);
+      }
+    });
+
+    roomWInp.addEventListener('change', () => {
+      const v = parseFloat(roomWInp.value);
+      if (!isNaN(v) && v >= 3 && v <= 30) {
+        state.roomW = round2(v);
+        renderAll(true);
+      }
+    });
+
+    roomHInp.addEventListener('change', () => {
+      const v = parseFloat(roomHInp.value);
+      if (!isNaN(v) && v >= 3 && v <= 40) {
+        state.roomH = round2(v);
+        renderAll(true);
+      }
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [w, h] = btn.dataset.preset.split(',').map(Number);
+        state.roomW = w;
+        state.roomH = h;
+        renderAll(true);
+      });
+    });
+
+    snapSelect.addEventListener('change', () => {
+      state.snap = parseFloat(snapSelect.value);
+      scheduleCloudSave();
+    });
+
+    document.getElementById('zoomIn').addEventListener('click', () => {
+      zoom = Math.min(1.8, round2(zoom + 0.15));
+      renderAll(false);
+    });
+
+    document.getElementById('zoomOut').addEventListener('click', () => {
+      zoom = Math.max(0.6, round2(zoom - 0.15));
+      renderAll(false);
+    });
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      renderAll(false);
+    });
+
+    document.getElementById('btnSyncNow').addEventListener('click', () => {
+      cloudAvailable = window.location.protocol !== 'file:';
+      fetchFromCloud(false);
+      showToast('Menyinkronkan data terbaru...');
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      if (!confirm('Reset layout kembali ke pengaturan awal untuk semua komputer?')) return;
+      state = getDefaultState();
+      selectedId = null;
+      zoom = 1.0;
+      renderAll(true);
+    });
+
+    document.getElementById('btnExportPng').addEventListener('click', () => {
+      const scale = 90;
+      const pad = 64;
+      const topHeader = 56;
+      const w = Math.round(state.roomW * scale + pad * 2);
+      const h = Math.round(state.roomH * scale + pad * 2 + topHeader);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      const cs = getComputedStyle(document.documentElement);
+      const bg = cs.getPropertyValue('--bg').trim() || '#ffffff';
+      const content = cs.getPropertyValue('--stage-bg').trim() || '#f8fafc';
+      const fg = cs.getPropertyValue('--text').trim() || '#111827';
+      const muted = cs.getPropertyValue('--muted').trim() || '#64748b';
+      const border = cs.getPropertyValue('--border').trim() || '#cbd5e1';
+
+      const catColors = {
+        kasir: cs.getPropertyValue('--c-kasir').trim() || '#2563eb',
+        sparepart: cs.getPropertyValue('--c-sparepart').trim() || '#16a34a',
+        teknisi: cs.getPropertyValue('--c-teknisi').trim() || '#ea580c',
+        rak: cs.getPropertyValue('--c-rak').trim() || '#9333ea',
+        tunggu: cs.getPropertyValue('--c-tunggu').trim() || '#0891b2',
+        pintu: cs.getPropertyValue('--c-pintu').trim() || '#ca8a04'
+      };
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = fg;
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('Layout Toko Bintang Samarinda', pad, 34);
+      ctx.fillStyle = muted;
+      ctx.font = '13px monospace';
+      ctx.fillText(`Ukuran Ruangan: ${state.roomW.toFixed(1)} m × ${state.roomH.toFixed(1)} m (${(state.roomW * state.roomH).toFixed(1)} m²)`, pad, 54);
+
+      const ox = pad;
+      const oy = pad + topHeader;
+      const rw = state.roomW * scale;
+      const rh = state.roomH * scale;
+
+      ctx.fillStyle = content;
+      ctx.fillRect(ox, oy, rw, rh);
+
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= state.roomW; x++) {
+        ctx.beginPath();
+        ctx.moveTo(ox + x * scale, oy);
+        ctx.lineTo(ox + x * scale, oy + rh);
+        ctx.stroke();
+        ctx.fillStyle = muted;
+        ctx.font = '12px monospace';
+        ctx.fillText(x + 'm', ox + x * scale - 8, oy - 8);
+      }
+      for (let y = 0; y <= state.roomH; y++) {
+        ctx.beginPath();
+        ctx.moveTo(ox, oy + y * scale);
+        ctx.lineTo(ox + rw, oy + y * scale);
+        ctx.stroke();
+        ctx.fillStyle = muted;
+        ctx.font = '12px monospace';
+        ctx.fillText(y + 'm', ox - 32, oy + y * scale + 4);
+      }
+
+      ctx.strokeStyle = fg;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(ox, oy, rw, rh);
+
+      state.items.forEach((it) => {
+        const ix = ox + it.x * scale;
+        const iy = oy + it.y * scale;
+        const iw = it.w * scale;
+        const ih = it.h * scale;
+        const col = catColors[it.category] || '#2563eb';
+
+        ctx.save();
+        ctx.fillStyle = col;
+        ctx.globalAlpha = 0.22;
+        ctx.fillRect(ix, iy, iw, ih);
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(ix, iy, iw, ih);
+
+        ctx.fillStyle = fg;
+        ctx.font = 'bold 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(it.label, ix + iw / 2, iy + ih / 2 - 8, iw - 8);
+
+        ctx.fillStyle = muted;
+        ctx.font = '12px monospace';
+        ctx.fillText(`${it.w.toFixed(2).replace(/\.00$/, '')}×${it.h.toFixed(2).replace(/\.00$/, '')}m`, ix + iw / 2, iy + ih / 2 + 10, iw - 8);
+        ctx.restore();
+      });
+
+      const a = document.createElement('a');
+      a.download = 'layout-toko-bintang-samarinda.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+
+    window.addEventListener('resize', () => renderAll(false));
+
+    // Initial render & cloud sync
+    renderAll(false);
+    fetchFromCloud(false);
+
+    // Auto-sync polling every 3 seconds so changes from other computers appear automatically
+    setInterval(() => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT') return;
+      fetchFromCloud(true);
+    }, 3000);
+  </script>
+</body>
+</html>
