@@ -1,0 +1,11 @@
+{
+  "name": "layout-toko-bintang-samarinda",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Layout interaktif Toko Bintang Samarinda dengan sinkronisasi cloud menggunakan Netlify Functions dan Netlify Blobs",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0",
+    "@netlify/functions": "^3.0.0"
+  }
+}
